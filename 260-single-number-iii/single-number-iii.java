@@ -1,25 +1,19 @@
 class Solution {
     public int[] singleNumber(int[] nums) {
-        int[] result = new int[2];
-        int index = 0;
-        int n = nums.length;
-
-        for (int i = 0; i < n; i++) {
-            boolean found = false;
-            for (int j = 0; j < n; j++) {
-                if (i != j && nums[i] == nums[j]) {
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) {
-                result[index++] = nums[i];
-                if (index == 2) {
-                    break;
-                }
+        int xor = 0;
+        for(int num : nums){
+            xor ^= num;
+        }
+        int rightmost = xor & -xor;
+        int num1 =0;
+        int num2= 0;
+        for(int num : nums){
+            if((num & rightmost) != 0){
+                num1 ^=num;
+            }else{
+                num2 ^=num;
             }
         }
-
-        return result;
+        return new int [] {num1,num2};
     }
 }
