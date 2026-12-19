@@ -1,0 +1,19 @@
+class Solution {
+    public boolean isPrefixString(String s, String[] words) {
+        String result = "";
+
+        for (int i = 0; i < words.length; i++) {
+            result += words[i];
+
+            if (s.equals(result)) {
+                return true;
+            }
+
+            if (!s.startsWith(result)) {
+                return false;
+            }
+        }
+
+        return false;
+    }
+}
