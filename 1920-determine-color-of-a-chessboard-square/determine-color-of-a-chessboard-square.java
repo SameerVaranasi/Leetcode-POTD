@@ -1,5 +1,5 @@
 class Solution {
     public boolean squareIsWhite(String coordinates) {
-        return ((coordinates.charAt(0) - 'a' + coordinates.charAt(1) - '1') & 1) == 1;
+        return ((coordinates.charAt(0)-'a'+coordinates.charAt(1) - '1') &1)==1;
     }
 }
