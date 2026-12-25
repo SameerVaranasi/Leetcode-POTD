@@ -15,9 +15,6 @@
  */
 class Solution {
     public boolean checkTree(TreeNode root) {
-        int value = root.val;
-        int value1 = root.left.val;
-        int value2 = root.right.val;
-        return value == value1+value2;
+        return root.val == root.left.val +root.right.val;
     }
 }
